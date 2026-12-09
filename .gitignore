@@ -1,0 +1,22 @@
+# Khóa và credential, KHÔNG BAO GIỜ commit
+*.pem
+*.key
+.aws/
+credentials
+.env
+# File tạm
+*.swp
+.DS_Store
+.vscode/
+
+# Khóa và credential, KHÔNG BAO GIỜ commit
+*.pem
+*.key
+.aws/
+credentials
+.env
+# File tạm
+*.swp
+.DS_Store
+.vscode/
+docs-local.md
