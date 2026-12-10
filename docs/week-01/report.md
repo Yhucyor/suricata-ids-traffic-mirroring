@@ -116,6 +116,6 @@ flowchart TD
 | 10/12/2026 | Tạo VPC, subnet, route table và Security Groups trên Learner Lab. Kiểm tra `LabRole` và `LabInstanceProfile`. | 2,5 | VPC, subnet, route table, IGW, Security Groups, IAM | [Cấu hình nền](./foundation.md) · [Ảnh hạ tầng](../../evidence/week-01/foundation/) | Ảnh lúc tạo `WebSG` hiển thị outbound `All traffic`. Đã ghi mục cần kiểm tra lại rule sau khi lưu trong `foundation.md`. |
 | 10/12/2026 | Tạo bucket S3 và CloudWatch log group, gắn tag. Tải lên rồi tải xuống `week1-test.txt` để kiểm tra nội dung. | 1,5 | Amazon S3, CloudWatch Logs | [Ảnh kiểm tra S3 và CloudWatch](../../evidence/week-01/foundation/) | Tệp tải xuống trùng với bản gốc. Log group trên console giữ log 2 tháng, còn template mẫu đặt 7 ngày. Đã ghi rõ giá trị của từng cấu hình trong `foundation.md`. |
 | 10/12/2026 | Sắp xếp ảnh minh chứng và cập nhật báo cáo Week 1. | 1,5 | Báo cáo và ảnh minh chứng | [Báo cáo Week 1](./report.md) · [Thư mục minh chứng](../../evidence/week-01/foundation/) | Hai bảng kết quả trong bản nháp bị lặp. Giữ một bảng kết quả và dẫn sang `foundation.md` để xem thông số chi tiết. |
-| | **Tổng số giờ Week 1 (ước tính)** | **12,0** | | | |
+| | **Tổng số giờ Week 1 (ước tính)** | **11,0** | | | |
 
 
