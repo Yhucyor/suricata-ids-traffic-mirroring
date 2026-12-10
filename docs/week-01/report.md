@@ -119,3 +119,18 @@ flowchart TD
 | | **Tổng số giờ Week 1 (ước tính)** | **11,0** | | | |
 
 
+### 5. Kế hoạch Tuần 2 – Triển khai và kiểm tra chức năng chính
+
+**Mục tiêu:** Xác nhận lần lượt máy kiểm thử truy cập được web qua IP riêng, cảm biến nhận được bản sao lưu lượng và Suricata ghi được cảnh báo trong bài kiểm thử nội bộ.
+
+| Hạng mục | Công việc dự kiến | Kết quả cần kiểm tra | Giờ dự kiến |
+| --- | --- | --- | ---: |
+| **Rà soát hạ tầng** | Kiểm tra subnet, định tuyến, rule đã lưu của `WebSG` và các Security Group liên quan. Xác nhận loại EC2 web hỗ trợ Traffic Mirroring và được Learner Lab cho phép. | Chốt subnet, IP riêng dự kiến và Security Group cho từng EC2. | 1,0 |
+| **Tạo EC2 và thử HTTP** | Tạo máy kiểm thử, EC2 web loại Nitro hỗ trợ Traffic Mirroring và EC2 cảm biến. Gắn Security Group và tag theo vai trò. | Máy kiểm thử nhận được phản hồi HTTP từ IP riêng của web qua TCP `80`. | 1,5 |
+| **Cài đặt Suricata** | Cài Suricata trên cảm biến, cập nhật bộ luật ET Open, kiểm tra cấu hình và chuẩn bị endpoint `/health` trên TCP `8081` cho NLB. | Suricata chạy, bộ luật được nạp và endpoint `/health` phản hồi. | 1,5 |
+| **Cấu hình NLB và Traffic Mirroring** | Tạo NLB nội bộ với listener và target group UDP `4789`. Đăng ký cảm biến làm target. Tạo mirror target, filter và session với ENI của EC2 web làm nguồn. Chọn lưu lượng HTTP theo cả hai chiều. | Có ảnh cấu hình listener, target group, mirror filter và mirror session. | 2,0 |
+| **Kiểm tra mirror và cảnh báo** | Dùng HTTP thông thường để xác nhận cảm biến nhận bản sao VXLAN. Sau đó dùng mẫu kiểm thử an toàn trong lab để kiểm tra cảnh báo của Suricata. | Lưu riêng minh chứng nhận gói và sự kiện `alert` trong `eve.json`. Nếu có cảnh báo, ghi thời điểm và mã luật. | 1,5 |
+| **Tổng hợp và kết thúc phiên lab** | Lưu ảnh console hoặc CLI có Account ID, Region và thời gian. Ghi lỗi, cách xử lý và giờ thực tế vào worklog. Dừng hoặc xóa tài nguyên theo quy định Learner Lab. | Có worklog Tuần 2, bộ ảnh minh chứng và danh sách việc chuyển sang Tuần 3. | 0,5 |
+| | **Tổng thời lượng dự kiến** | | **8,0** |
+
+
