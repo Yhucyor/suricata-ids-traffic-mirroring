@@ -14,7 +14,7 @@ signature (ET Open), đẩy cảnh báo lên CloudWatch/S3.
 ├── README.md                                    # Tổng quan dự án 
 ├── docs/                                        # Tài liệu thiết kế, ghi chú, worklog
 │   └── week-01/                                 # Ghi chú và sơ đồ kiến trúc tuần 1
-│       ├── note.md                              # Tìm hiểu dịch vụ, thiết kế và kết quả dựng hạ tầng
+│       ├── report.md                            # Tìm hiểu dịch vụ, thiết kế và kết quả dựng hạ tầng
 │       └── Suricata-IDS-AWS-Architecture-Phase1.png sơ đồ kiến trúc
 ├── iac/                                         # CloudFormation templates
 ├── sensor/                                      # Cấu hình Suricata và CloudWatch Agent
