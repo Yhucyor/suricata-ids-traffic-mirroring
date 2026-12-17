@@ -1,0 +1,16 @@
+[Unit]
+Description=Suricata NLB Health Check Service
+After=network-online.target suricata.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+ExecStart=/usr/bin/python3 -u /opt/suricata-health/health.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
