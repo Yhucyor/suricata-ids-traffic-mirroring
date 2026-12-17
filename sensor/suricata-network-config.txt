@@ -1,0 +1,62 @@
+# Suricata IDS - Network Configuration
+# Project: SuricataIDS
+# Student: Nguyen Trong Thuc
+# Student ID: 24110349
+# Week: 02
+# Suricata Version: 8.0.9
+# Configuration file: /etc/suricata/suricata.yaml
+
+[Network Information]
+VPC CIDR: 10.20.0.0/16
+Application Subnet: 10.20.1.0/24
+Monitoring Subnet: 10.20.2.0/24
+
+Client IP: 10.20.1.10
+Web Server IP: 10.20.1.20
+Sensor IP: 10.20.2.20
+
+[Network Variables]
+HOME_NET: "[10.20.1.20/32]"
+EXTERNAL_NET: "!$HOME_NET"
+
+[AF_PACKET]
+interface: ens5
+bpf-filter: "udp dst port 4789"
+cluster-id: 99
+cluster-type: cluster_flow
+
+[VXLAN Decoder]
+VXLAN_PORTS: 4789
+enabled: true
+ports: $VXLAN_PORTS
+
+[Ruleset]
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - suricata.rules
+
+[Ruleset Statistics]
+rules_loaded: 53766
+rules_failed: 0
+rules_skipped: 0
+
+[Logging]
+Log directory: /var/log/suricata/
+EVE JSON: /var/log/suricata/eve.json
+Fast Log: /var/log/suricata/fast.log
+Statistics Log: /var/log/suricata/stats.log
+
+[Health Check]
+Protocol: HTTP
+Port: 8081
+Path: /health
+Healthy response: HTTP 200
+Unhealthy response: HTTP 503
+
+[Validation]
+Capture mode: AF_PACKET_DEV
+VXLAN decoding: PASSED
+HTTP traffic monitoring: PASSED
+Signature detection: PASSED
+Detected Signature ID: 2100498
+Runtime command socket: OPERATIONAL

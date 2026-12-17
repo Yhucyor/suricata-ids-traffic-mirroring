@@ -20,3 +20,7 @@ credentials
 .DS_Store
 .vscode/
 docs-local.md
+
+# Network packet captures
+*.pcap
+*.pcapng
