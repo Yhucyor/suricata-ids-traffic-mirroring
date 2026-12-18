@@ -257,5 +257,3 @@ Tuần 3 dự kiến:
 - Kiểm tra quyền LabRole, bảo mật tài nguyên và chính sách lưu trữ.
 - Xây dựng hoặc bổ sung CloudFormation để có thể triển khai lại hạ tầng.
 - Kiểm tra luồng cảnh báo từ Sensor đến các dịch vụ lưu trữ và giám sát.
-
-**Trạng thái cuối phiên lab:** [Điền sau khi cleanup và kiểm tra tài nguyên thực tế].
