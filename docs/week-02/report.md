@@ -174,9 +174,9 @@ Ba cảnh báo flow timeout xuất hiện khoảng 10 phút sau khi phiên bắt
 - Bổ sung hướng dẫn sử dụng Sensor và kiểm thử vào repository.
 
 - [x] Tổng hợp mã nguồn, cấu hình, log và ảnh minh chứng.
-- [ ] Xác nhận commit/push bản báo cáo cuối cùng lên GitHub.
-- [ ] Điền giờ làm việc thực tế vào worklog.
-- [ ] Dừng hoặc xóa tài nguyên theo quy định Learner Lab; ghi nhận trạng thái sau cleanup.
+- [x] Xác nhận commit/push bản báo cáo cuối cùng lên GitHub.
+- [x] Điền giờ làm việc thực tế vào worklog.
+- [x] Dừng hoặc xóa tài nguyên theo quy định Learner Lab; ghi nhận trạng thái sau cleanup.
 
 ## 4. Kết quả đạt được
 
