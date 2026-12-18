@@ -243,7 +243,7 @@ Các commit minh chứng những công việc đã thực hiện trên AWS Learn
 
 ## 8. Sử dụng công cụ AI
 
-ChatGPT được sử dụng để tham khảo kiến thức về các dịch vụ AWS, lập kế hoạch, hỗ trợ viết câu lệnh AWS CLI và Python, cấu hình Suricata, phân tích log, xử lý sự cố và soạn tài liệu. Sinh viên trực tiếp thao tác, triển khai và kiểm thử trên AWS Learner Lab, đối chiếu kết quả bằng Console, CLI và log thực tế. Các cấu hình và mã nguồn có AI hỗ trợ cần được hiểu và giải thích khi vấn đáp.
+ChatGPT được sử dụng để tham khảo kiến thức về các dịch vụ AWS, lập kế hoạch, hỗ trợ viết câu lệnh AWS CLI và Python, cấu hình Suricata, phân tích log, xử lý sự cố và soạn tài liệu. Sinh viên trực tiếp thao tác, triển khai và kiểm thử trên AWS Learner Lab, đối chiếu kết quả bằng Console, CLI và log thực tế. Các cấu hình và mã nguồn có AI hỗ trợ cần được hiểu.
 
 
 ## 9. Kết luận và công việc Tuần 3
