@@ -1,0 +1,152 @@
+==================================================
+SURICATA IDS - CLOUDWATCH LOGS INSIGHTS QUERIES
+==================================================
+
+Region: us-east-1
+Log Group: /aws/lab/suricata-ids/alerts
+Log Stream: suricata-sensor-i-0818a0f51591b1f47
+Test Signature ID: 2100498
+
+==================================================
+QUERY 01 - RECENT ALERTS
+==================================================
+
+fields @timestamp, src_ip, dest_ip,
+       alert.signature_id, alert.signature
+| filter event_type = "alert"
+| sort @timestamp desc
+| limit 20
+
+==================================================
+QUERY 02 - EVENT TYPE STATISTICS
+==================================================
+
+fields event_type
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| stats count(*) as event_count by event_type
+| sort event_count desc
+
+==================================================
+QUERY 03 - ALERT SIGNATURE STATISTICS
+==================================================
+
+fields alert.signature_id, alert.signature
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| filter event_type = "alert"
+| stats count(*) as alert_count by alert.signature_id, alert.signature
+| sort alert_count desc
+
+==================================================
+QUERY 04 - PRE-REBOOT END-TO-END ALERTS
+UTC: 2026-12-23 15:18:00 - 15:20:00
+==================================================
+
+fields @timestamp, flow_id, src_ip, dest_ip,
+       dest_port, alert.signature_id, pkt_src
+| filter event_type = "alert"
+| filter alert.signature_id = 2100498
+| filter flow_id in [
+    2131703327476758,
+    485541357357622,
+    1081768727617687
+]
+| sort @timestamp asc
+
+==================================================
+QUERY 05 - PRE-REBOOT INGESTION DELAY
+==================================================
+
+fields @timestamp, @ingestionTime, flow_id,
+       dest_port,
+       (toMillis(@ingestionTime) - toMillis(@timestamp))
+       as ingestion_delay_ms
+| filter event_type = "alert"
+| filter alert.signature_id = 2100498
+| filter flow_id in [
+    2131703327476758,
+    485541357357622,
+    1081768727617687
+]
+| sort @timestamp asc
+
+==================================================
+QUERY 06 - POST-REBOOT END-TO-END ALERTS
+UTC: 2026-12-23 16:19:46 - 16:22:00
+==================================================
+
+fields @timestamp, flow_id, src_ip, dest_ip,
+       dest_port, alert.signature_id, pkt_src
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| filter event_type = "alert"
+| filter alert.signature_id = 2100498
+| filter flow_id in [
+    513446587155817,
+    440031992968096,
+    1035050856206670,
+    1631212399555847
+]
+| sort @timestamp asc
+
+==================================================
+QUERY 07 - POST-REBOOT FLOW STATISTICS
+==================================================
+
+fields flow_id, dest_port, alert.signature_id
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| filter event_type = "alert"
+| filter alert.signature_id = 2100498
+| filter flow_id in [
+    513446587155817,
+    440031992968096,
+    1035050856206670,
+    1631212399555847
+]
+| stats count(*) as alert_count by flow_id, dest_port
+| sort dest_port asc
+
+==================================================
+QUERY 08 - POST-REBOOT INGESTION DELAY
+==================================================
+
+fields @timestamp, @ingestionTime, flow_id,
+       dest_port,
+       (toMillis(@ingestionTime) - toMillis(@timestamp))
+       as ingestion_delay_ms
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| filter event_type = "alert"
+| filter alert.signature_id = 2100498
+| filter flow_id in [
+    440031992968096,
+    1035050856206670,
+    1631212399555847
+]
+| sort @timestamp asc
+
+==================================================
+QUERY 09 - POST-REBOOT DELAY SUMMARY
+==================================================
+
+fields (toMillis(@ingestionTime) - toMillis(@timestamp))
+       as delay_ms
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| filter event_type = "alert"
+| filter alert.signature_id = 2100498
+| filter flow_id in [
+    440031992968096,
+    1035050856206670,
+    1631212399555847
+]
+| stats count(*) as total_alerts,
+        min(delay_ms) as min_delay_ms,
+        max(delay_ms) as max_delay_ms,
+        avg(delay_ms) as avg_delay_ms
+
+==================================================
+QUERY 10 - HISTORICAL LOG VERIFICATION
+UTC: 2026-12-17 00:00:00 - 2026-12-23 15:20:00
+==================================================
+
+fields event_type
+| filter @logStream = "suricata-sensor-i-0818a0f51591b1f47"
+| stats count(*) as event_count by event_type
+| sort event_count desc
