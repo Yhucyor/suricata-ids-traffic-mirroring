@@ -1,0 +1,7 @@
+event_type,local_count,cloudwatch_count
+stats,4285,0
+flow,148,0
+alert,74,74
+http,62,0
+fileinfo,62,0
+anomaly,1,0
