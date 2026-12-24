@@ -1,24 +1,23 @@
-# Khóa và credential, KHÔNG BAO GIỜ commit
+# AWS credentials and private keys
 *.pem
 *.key
 .aws/
 credentials
 .env
-# File tạm
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Temporary and editor files
 *.swp
 .DS_Store
 .vscode/
 
-# Khóa và credential, KHÔNG BAO GIỜ commit
-*.pem
-*.key
-.aws/
-credentials
-.env
-# File tạm
-*.swp
-.DS_Store
-.vscode/
+# Local documentation
 docs-local.md
 
 # Network packet captures
